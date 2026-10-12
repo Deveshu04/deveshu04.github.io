@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Butterfly Labs — Tools that run on your machine</title>
-<meta name="description" content="Five free tools from one small lab: screen recording, dictation for India, an agentic coding CLI, a live meeting assistant and a research workbench. Free. Most of it needs no account; Speak's free Cloud mode signs in with Google.">
+<meta name="description" content="Four free tools from one small lab: screen recording, dictation for India, an agentic coding CLI and a research workbench. Free. Most of it needs no account; Speak's free Cloud mode signs in with Google.">
 <meta name="theme-color" content="#141414">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5.34' fill='%23141414'/%3E%3Cg transform='translate(12 12) scale(0.81) translate(-12 -12)' fill='%23ededed'%3E%3Ccircle cx='4.5' cy='9' r='4.2'/%3E%3Ccircle cx='5.8' cy='16' r='3.2'/%3E%3Ccircle cx='19.5' cy='9' r='4.2'/%3E%3Ccircle cx='18.2' cy='16' r='3.2'/%3E%3Crect x='10.5' y='7.4' width='3' height='10' rx='1.5'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,7 +14,7 @@
   /* ------------------------------------------------------------------
      Butterfly Labs — landing page
      One file. One theme: the tile colour is the ground, the mark colour
-     is the ink, the five product accents are the only colour on the page.
+     is the ink, the four product accents are the only colour on the page.
      ------------------------------------------------------------------ */
   :root{
     --ground:#141414;
@@ -24,7 +24,7 @@
     --ink-3:rgba(237,237,237,.40);
     --hair:rgba(237,237,237,.16);
     --hair-2:rgba(237,237,237,.075);
-    --record:#FF6B6B; --speak:#F7A928; --code:#56D882; --meet:#4FA8FF; --sciences:#9D8CFF;
+    --record:#FF6B6B; --speak:#F7A928; --code:#56D882; --sciences:#9D8CFF;
     --serif:"Fraunces",Georgia,"Times New Roman",serif;
     --sans:"Hanken Grotesk","Helvetica Neue",Arial,sans-serif;
     --mono:"Azeret Mono",ui-monospace,Menlo,Consolas,monospace;
@@ -106,7 +106,7 @@
   .plate-hero .pin{position:absolute;left:50%;top:50%;width:1px;height:46%;background:var(--hair);transform:translate(-50%,-50%);opacity:.5}
 
   /* specimen strip along the bottom of the hero */
-  .strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--hair);padding-top:clamp(16px,2.4vh,22px);gap:12px}
+  .strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--hair);padding-top:clamp(16px,2.4vh,22px);gap:12px}
   .spec a{display:flex;align-items:center;gap:12px;padding:6px 0;color:var(--ink-2);transition:color .25s}
   .spec a:hover{color:var(--ink)}
   .spec .mark{color:var(--ink);flex:none}
@@ -149,8 +149,11 @@
   .plate .meta a.lbl{color:var(--acc);text-decoration:none;border-bottom:1px solid currentColor;transition:color .25s}
   .plate .meta a.lbl:hover{color:var(--ink)}
   .plate .meta a.lbl:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
-  .plate.r{--acc:var(--record)} .plate.s{--acc:var(--speak)} .plate.c{--acc:var(--code)} .plate.m{--acc:var(--meet)} .plate.sc{--acc:var(--sciences)}
+  .plate.r{--acc:var(--record)} .plate.s{--acc:var(--speak)} .plate.c{--acc:var(--code)} .plate.sc{--acc:var(--sciences)}
   .plate:nth-child(even) .vis{order:2}
+  .plate .vis.demo{aspect-ratio:auto;max-height:none;display:block}
+  .plate .vis.demo video{display:block;width:100%;height:auto;aspect-ratio:16/9;border:1px solid var(--hair);border-radius:6px;background:var(--ground-2)}
+  .plate .vis.demo .swatch{position:static;margin-top:10px;justify-content:flex-end}
 
   /* ---------- footer ---------- */
   .foot{border-top:1px solid var(--hair);padding:clamp(22px,3vh,32px) 0;max-width:var(--max);margin:0 auto;padding-left:var(--gutter);padding-right:var(--gutter);
@@ -191,7 +194,7 @@
     .hero-main{grid-template-columns:1fr;gap:12px;padding-top:0}
     .plate-hero{order:-1;width:min(64vw,320px);margin:0 auto 8px}
     .plate-hero .cap,.plate-hero .fig{display:none}
-    .strip{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 16px}
+    .strip{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 16px}
     .numbers .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}
     .num:nth-child(3){border-left:0;padding-left:0}
     .num{border-top:1px solid var(--hair-2)}
@@ -199,6 +202,7 @@
     .plates-head{grid-template-columns:1fr}
     .plate{grid-template-columns:1fr;gap:12px;padding-top:56px}
     .plate .vis,.plate:nth-child(even) .vis{order:-1;max-height:220px;aspect-ratio:auto;height:200px}
+    .plate .vis.demo{max-height:none;height:auto}
     .plate .vis .mark{width:150px}
     .plate .vis .halo{display:none}
     .plate .vis .swatch{right:0;bottom:0}
@@ -224,7 +228,7 @@
     <span>Butterfly Labs</span>
   </a>
   <div class="status lbl in" style="--d:.15s">In the works <b>· Autumn 2026</b></div>
-  <a class="goto in" style="--d:.25s" href="#tools">The five tools <span aria-hidden="true">↓</span></a>
+  <a class="goto in" style="--d:.25s" href="#tools">The four tools <span aria-hidden="true">↓</span></a>
 </header>
 
 <main id="top">
@@ -235,10 +239,10 @@
           <span class="line in-mask" style="--d:.28s"><span>Tools that <em>run</em></span></span>
           <span class="line in-mask" style="--d:.42s"><span>on your machine.</span></span>
         </h1>
-        <p class="lede in" style="--d:.6s">Butterfly Labs makes five small, serious tools: screen recording, dictation for India, an agentic coding CLI, a live meeting assistant and a research workbench. <b>Free. Most of it needs no account; Speak's free Cloud mode signs in with Google.</b> Your keys and your files never leave your disk unless you say so.</p>
+        <p class="lede in" style="--d:.6s">Butterfly Labs makes four small, serious tools: screen recording, dictation for India, an agentic coding CLI and a research workbench. <b>Free. Most of it needs no account; Speak's free Cloud mode signs in with Google.</b> Your keys and your files never leave your disk unless you say so.</p>
         <div class="in" style="--d:.74s">
           <div class="cta">
-            <a class="btn solid" href="#tools">See the five tools</a>
+            <a class="btn solid" href="#tools">See the four tools</a>
             <a class="btn line" href="privacy.html">Privacy</a>
           </div>
         </div>
@@ -253,12 +257,11 @@
       </figure>
     </div>
 
-    <nav class="strip" aria-label="The five tools">
-      <div class="spec in" style="--d:.9s"><a href="#record"><span class="mark" data-mark="record" data-size="34"></span><span class="t"><span class="n">Record</span><span class="lbl">01 · Chrome</span></span></a></div>
+    <nav class="strip" aria-label="The four tools">
+      <div class="spec in" style="--d:.9s"><a href="#record"><span class="mark" data-mark="record" data-size="34"></span><span class="t"><span class="n">Record</span><span class="lbl">01 · Windows</span></span></a></div>
       <div class="spec in" style="--d:.98s"><a href="#speak"><span class="mark" data-mark="speak" data-size="34"></span><span class="t"><span class="n">Speak</span><span class="lbl">02 · Windows</span></span></a></div>
       <div class="spec in" style="--d:1.06s"><a href="#code"><span class="mark" data-mark="code" data-size="34"></span><span class="t"><span class="n">Code</span><span class="lbl">03 · Terminal</span></span></a></div>
-      <div class="spec in" style="--d:1.14s"><a href="#meet"><span class="mark" data-mark="meet" data-size="34"></span><span class="t"><span class="n">Meet</span><span class="lbl">04 · Desktop</span></span></a></div>
-      <div class="spec in" style="--d:1.22s"><a href="#sciences"><span class="mark" data-mark="sciences" data-size="34"></span><span class="t"><span class="n">Sciences</span><span class="lbl">05 · Web</span></span></a></div>
+      <div class="spec in" style="--d:1.14s"><a href="#sciences"><span class="mark" data-mark="sciences" data-size="34"></span><span class="t"><span class="n">Sciences</span><span class="lbl">04 · Web</span></span></a></div>
     </nav>
   </section>
 
@@ -275,25 +278,30 @@
     <div class="wrap">
       <div class="plates-head">
         <div>
-          <span class="lbl">Plates 01 – 05</span>
-          <h2 id="h2">One butterfly, <em>five</em> signatures.</h2>
+          <span class="lbl">Plates 01 – 04</span>
+          <h2 id="h2">One butterfly, <em>four</em> signatures.</h2>
         </div>
         <p>Every tool carries the same mark. The lower-right wing is the only thing that changes: one colour and one small glyph, so you can tell them apart in a dock at a glance.</p>
       </div>
 
       <article class="plate r" id="record">
         <span class="idx lbl">Plate 01 · Record</span>
-        <div class="vis"><span class="halo" aria-hidden="true"></span><span class="mark" data-mark="record" data-size="260"></span><span class="swatch lbl"><i></i>#FF6B6B</span></div>
+        <div class="vis demo">
+          <video controls preload="none" playsinline poster="media/butterfly-record.jpg" aria-label="A one-minute tour of Butterfly Record for Windows">
+            <source src="media/butterfly-record.mp4" type="video/mp4">
+          </video>
+          <span class="swatch lbl"><i></i>#FF6B6B</span>
+        </div>
         <div>
           <h3>Butterfly <b>Record</b></h3>
-          <p class="tag">Screen recording that never asks for an account and uploads nothing unless you set up your own sharing server.</p>
+          <p class="tag">A screen recorder that saves every video as a file on your disk. No account, no upload, no time limit, no watermark.</p>
           <ul class="facts">
-            <li>Record a tab, a whole screen or one window, with mic and system audio mixed in</li>
-            <li>Unlimited length: chunks stream to disk at flat memory</li>
-            <li>A frame-exact editor with split, trim, undo and a waveform</li>
-            <li>On-device transcription, filler-word removal, free SRT and VTT</li>
+            <li>The whole screen or one window, up to 4K at 60 fps, with mic and system audio</li>
+            <li>Your camera anywhere on screen, with background blur or a backdrop of your own</li>
+            <li>Transcripts on your own PC, or through your own Sarvam key</li>
+            <li>Translated subtitles and dubbing into Indian languages</li>
           </ul>
-          <div class="meta"><span class="lbl">Chrome extension</span><span class="lbl">Windows app in scaffold</span><span class="lbl">Self-hosted sharing, opt-in</span></div>
+          <div class="meta"><span class="lbl">Windows</span><span class="lbl">Chrome extension</span><span class="lbl">Open source, MIT</span><a class="lbl" href="https://github.com/Deveshu04/Butterfly-Record/releases/latest" rel="noopener">Download for Windows</a><a class="lbl" href="https://github.com/Deveshu04/Butterfly-Record" rel="noopener">Source on GitHub</a></div>
         </div>
       </article>
 
@@ -329,24 +337,9 @@
         </div>
       </article>
 
-      <article class="plate m" id="meet">
-        <span class="idx lbl">Plate 04 · Meet</span>
-        <div class="vis"><span class="halo" aria-hidden="true"></span><span class="mark" data-mark="meet" data-size="260"></span><span class="swatch lbl"><i></i>#4FA8FF</span></div>
-        <div>
-          <h3>Butterfly <b>Meet</b></h3>
-          <p class="tag">A live assistant that sits over your calls and reads the room with you.</p>
-          <ul class="facts">
-            <li>Real-time help from what is on screen and what is being said</li>
-            <li>Profiles for interviews, sales calls, meetings, presentations and negotiations</li>
-            <li>A transparent, always-on-top overlay you can click straight through</li>
-            <li>Your own Gemini key, or models running locally</li>
-          </ul>
-          <div class="meta"><span class="lbl">macOS · Windows · Linux</span><span class="lbl">Keyboard-positioned</span><span class="lbl">No middleman server</span></div>
-        </div>
-      </article>
 
       <article class="plate sc" id="sciences">
-        <span class="idx lbl">Plate 05 · Sciences</span>
+        <span class="idx lbl">Plate 04 · Sciences</span>
         <div class="vis"><span class="halo" aria-hidden="true"></span><span class="mark" data-mark="sciences" data-size="260"></span><span class="swatch lbl"><i></i>#9D8CFF</span></div>
         <div>
           <h3>Butterfly <b>Sciences</b></h3>
@@ -369,6 +362,7 @@
   <nav class="links" aria-label="Elsewhere">
     <a href="privacy.html">Privacy</a>
     <a href="https://github.com/Deveshu04" rel="noopener">GitHub</a>
+    <a href="https://github.com/Deveshu04/Butterfly-Record" rel="noopener">Record, on GitHub</a>
     <a href="https://github.com/Deveshu04/Butterfly-Speak" rel="noopener">Speak, on GitHub</a>
     <a href="https://github.com/Deveshu04/Butterfly-Code-CLI" rel="noopener">Code, on GitHub</a>
     <a href="https://butterfly-sciences-web.vercel.app" rel="noopener">Sciences, live</a>
@@ -383,13 +377,12 @@
   /* ---------- the mark: four lobes, a body and two antennae on a 24 × 24 grid ---------- */
   var FULL = {lu:[7.2,9,4.8], ll:[8.2,16,3.6], ru:[16.8,9,4.8], rl:[15.8,16,3.6], body:[11.15,7.4,1.7,10,0.85],
               ant:['M11.7 7.6 C11.1 5.8 10 4.6 8.8 3.9','M12.3 7.6 C12.9 5.8 14 4.6 15.2 3.9']};
-  var ACCENT = {record:'#FF6B6B', speak:'#F7A928', code:'#56D882', meet:'#4FA8FF', sciences:'#9D8CFF'};
+  var ACCENT = {record:'#FF6B6B', speak:'#F7A928', code:'#56D882', sciences:'#9D8CFF'};
   var CUT = '#141414';
   var GLYPH = {
     record: '<circle r="2.35" style="fill:none;stroke:'+CUT+';stroke-width:0.62"/>',
     speak: '<rect x="-1.6" y="-0.9" width="0.78" height="1.8" rx="0.39" style="fill:'+CUT+'"/><rect x="-0.39" y="-1.75" width="0.78" height="3.5" rx="0.39" style="fill:'+CUT+'"/><rect x="0.82" y="-1.2" width="0.78" height="2.4" rx="0.39" style="fill:'+CUT+'"/>',
     code: '<path d="M-1.8 -1.45 L-0.3 0 L-1.8 1.45" style="fill:none;stroke:'+CUT+';stroke-width:0.74;stroke-linecap:round;stroke-linejoin:round"/><path d="M0.4 1.55 H1.95" style="fill:none;stroke:'+CUT+';stroke-width:0.74;stroke-linecap:round"/>',
-    meet: '<rect x="-2.15" y="-1.4" width="2.8" height="2.8" rx="0.5" style="fill:'+CUT+'"/><path d="M0.9 -0.5 L2.2 -1.35 V1.35 L0.9 0.5 Z" style="fill:'+CUT+'"/>',
     sciences: '<rect x="-1.05" y="-2.7" width="2.1" height="0.56" rx="0.2" style="fill:'+CUT+'"/><path d="M-0.62 -2.2 H0.62 V-0.7 L2.0 1.8 A0.45 0.45 0 0 1 1.61 2.47 H-1.61 A0.45 0.45 0 0 1 -2.0 1.8 L-0.62 -0.7 Z" style="fill:'+CUT+'"/>'
   };
   function circ(a){ return '<circle cx="'+a[0]+'" cy="'+a[1]+'" r="'+a[2]+'" fill="currentColor"/>'; }
