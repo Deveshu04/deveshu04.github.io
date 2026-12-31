@@ -27,7 +27,7 @@
 
 - [Chandrayaan-3 Seismic Events](https://github.com/Deveshu04/ILSA-Chandrayaan-3-Seismic-Events): An independent look at 114 signals from India’s seismometer on the Moon that ISRO could not link to a known activity, using public data only. 61 of 114 remain unexplained, and none can be called a natural moonquake on this evidence.
 - [Molecule ID from Mass Spectra](https://github.com/Deveshu04/Enveda-CASMI-2026---Molecule-ID-From-Mass-Spectra): Eleven weeks of work on naming a small molecule from its tandem mass spectra, for the CASMI 2026 challenge. Negative results included. 285th of 7,275 teams.
-- [Knee MRI Findings](https://github.com/Deveshu04/RSNA-Knee-Abnormality-Detection): Twelve knee findings predicted from MRI alone, with training labels read out of radiology reports by Qwen3-8B. Mean AUC 0.940 on the private leaderboard.
+- [Knee MRI Findings](https://github.com/Deveshu04/RSNA-Knee-Abnormality-Detection): Twelve knee findings predicted from MRI alone, with training labels read out of radiology reports by Qwen3-8B. Mean AUC 0.940 on Kaggle’s public test set.
 - [Child Genetic Disorder Predictor](https://github.com/Deveshu04/Genetic-Disorder-Prediction-App): A scikit-learn model behind Flask and a Next.js interface, with a prediction form and insight charts. My earliest public project.
 
 ## Tools and apps
