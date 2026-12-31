@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy — Butterfly Labs</title>
+<meta name="description" content="What Butterfly Labs and Butterfly Speak collect, where it is stored, who processes it and how to delete it.">
+<meta name="theme-color" content="#141414">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5.34' fill='%23141414'/%3E%3Cg transform='translate(12 12) scale(0.81) translate(-12 -12)' fill='%23ededed'%3E%3Ccircle cx='4.5' cy='9' r='4.2'/%3E%3Ccircle cx='5.8' cy='16' r='3.2'/%3E%3Ccircle cx='19.5' cy='9' r='4.2'/%3E%3Ccircle cx='18.2' cy='16' r='3.2'/%3E%3Crect x='10.5' y='7.4' width='3' height='10' rx='1.5'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..500;1,9..144,300..500&family=Hanken+Grotesk:wght@300;400;500;600&family=Azeret+Mono:wght@300;400&display=swap">
+<style>
+  /* Same ground, ink and type as the landing page; one reading column. */
+  :root{
+    --ground:#141414;
+    --ink:#ededed;
+    --ink-2:rgba(237,237,237,.64);
+    --ink-3:rgba(237,237,237,.40);
+    --hair:rgba(237,237,237,.16);
+    --hair-2:rgba(237,237,237,.075);
+    --speak:#F7A928;
+    --serif:"Fraunces",Georgia,"Times New Roman",serif;
+    --sans:"Hanken Grotesk","Helvetica Neue",Arial,sans-serif;
+    --mono:"Azeret Mono",ui-monospace,Menlo,Consolas,monospace;
+    --max:1280px;
+    --gutter:clamp(20px,4vw,56px);
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;background:var(--ground)}
+  body{
+    margin:0;background:var(--ground);color:var(--ink);
+    font-family:var(--sans);font-size:16px;line-height:1.6;font-weight:400;
+    -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+    overflow-x:hidden;position:relative;
+    background-image:radial-gradient(var(--hair-2) 1px,transparent 1.2px);
+    background-size:28px 28px;background-position:14px 14px;
+  }
+  a{color:inherit}
+  ::selection{background:var(--ink);color:var(--ground)}
+
+  .grain{position:fixed;inset:-50%;width:200%;height:200%;pointer-events:none;z-index:100;opacity:.055;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    mix-blend-mode:screen}
+
+  .lbl{font-family:var(--mono);font-weight:300;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)}
+  .lbl b{font-weight:400;color:var(--ink-2)}
+
+  /* top bar */
+  .bar{position:relative;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:16px;
+    padding:clamp(18px,2.4vh,28px) var(--gutter);max-width:var(--max);margin:0 auto}
+  .brand{display:inline-flex;align-items:center;gap:11px;font-family:var(--serif);font-weight:400;font-size:19px;letter-spacing:-.01em;text-decoration:none}
+  .brand svg{display:block}
+  .goto{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border:1px solid var(--hair);border-radius:999px;font-size:13.5px;color:var(--ink-2);text-decoration:none;transition:border-color .25s,color .25s,background .25s}
+  .goto:hover{border-color:var(--ink);color:var(--ink);background:rgba(237,237,237,.04)}
+
+  /* the policy */
+  .doc{position:relative;z-index:1;max-width:calc(68ch + 2 * var(--gutter));margin:0 auto;padding:clamp(28px,6vh,72px) var(--gutter) clamp(56px,9vh,110px)}
+  h1{font-family:var(--serif);font-weight:300;font-size:clamp(44px,6.4vw,88px);line-height:.98;letter-spacing:-.022em;margin:10px 0 clamp(18px,2.8vh,28px);font-variation-settings:"opsz" 144}
+  .lede{font-size:clamp(16px,1.25vw,19px);color:var(--ink-2);margin:0}
+  section{border-top:1px solid var(--hair);margin-top:clamp(32px,5vh,48px);padding-top:clamp(20px,3vh,28px)}
+  h2{font-family:var(--serif);font-weight:300;font-size:clamp(26px,2.8vw,36px);line-height:1.1;letter-spacing:-.015em;margin:0 0 14px;font-variation-settings:"opsz" 72}
+  h3{font-size:17px;font-weight:600;letter-spacing:-.005em;margin:26px 0 8px;display:flex;align-items:center;gap:10px}
+  h3::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--speak);flex:none}
+  p{margin:0 0 14px;color:var(--ink-2)}
+  p b,li b{color:var(--ink);font-weight:500}
+  ul{margin:0 0 14px;padding:0;list-style:none}
+  li{position:relative;padding-left:18px;margin:0 0 6px;color:var(--ink-2)}
+  li::before{content:"";position:absolute;left:2px;top:.66em;width:5px;height:5px;border-radius:50%;background:var(--ink-3)}
+  .doc a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--hair);text-underline-offset:3px;transition:text-decoration-color .25s}
+  .doc a:hover{text-decoration-color:var(--ink)}
+
+  /* footer */
+  .foot{border-top:1px solid var(--hair);padding:clamp(22px,3vh,32px) var(--gutter);max-width:var(--max);margin:0 auto;
+    display:flex;align-items:center;justify-content:space-between;gap:16px 28px;flex-wrap:wrap;font-size:13.5px;color:var(--ink-3)}
+  .foot .links{display:flex;gap:22px;flex-wrap:wrap}
+  .foot a{color:var(--ink-2);text-decoration:none;transition:color .25s}
+  .foot a:hover{color:var(--ink)}
+  .goto:focus-visible,.brand:focus-visible,.foot a:focus-visible,.doc a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+
+  @media (max-width:560px){
+    .goto{padding:8px 12px;font-size:13px}
+  }
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="bar">
+  <a class="brand" href="https://deveshu.butterflylabs.workers.dev/" aria-label="Butterfly Labs, home">
+    <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
+      <circle cx="7.2" cy="9" r="4.8" fill="currentColor"/><circle cx="8.2" cy="16" r="3.6" fill="currentColor"/>
+      <circle cx="16.8" cy="9" r="4.8" fill="currentColor"/><circle cx="15.8" cy="16" r="3.6" fill="currentColor"/>
+      <rect x="11.15" y="7.4" width="1.7" height="10" rx="0.85" fill="currentColor"/>
+      <path d="M11.7 7.6 C11.1 5.8 10 4.6 8.8 3.9" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+      <path d="M12.3 7.6 C12.9 5.8 14 4.6 15.2 3.9" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+    </svg>
+    <span>Butterfly Labs</span>
+  </a>
+  <a class="goto" href="https://deveshu.butterflylabs.workers.dev/"><span aria-hidden="true">←</span> Home</a>
+</header>
+
+<main class="doc">
+  <span class="lbl">Privacy policy <b>· Effective 31 December 2026</b></span>
+  <h1>Privacy</h1>
+  <p class="lede">What Butterfly Labs collects, where it is kept, who else handles it and how to have it deleted. It covers this website and Butterfly Speak, our dictation app for Windows.</p>
+
+  <section aria-labelledby="who">
+    <h2 id="who">Who we are</h2>
+    <p>Butterfly Labs is a small software lab in India. You can reach us through GitHub at <a href="https://github.com/Deveshu04" rel="noopener">github.com/Deveshu04</a>.</p>
+  </section>
+
+  <section aria-labelledby="speak">
+    <h2 id="speak">Butterfly Speak</h2>
+    <p>Speak has three modes, and you choose which one it uses. What leaves your computer depends on that choice.</p>
+
+    <h3>Cloud mode</h3>
+    <p>To sign you in and to apply the free weekly allowance, Butterfly Labs keeps:</p>
+    <ul>
+      <li>what Google provides when you sign in: your e-mail address, your name, the link to your profile picture and your Google account id;</li>
+      <li>a Supabase user id;</li>
+      <li>for each signed-in session, when you signed in, and the IP address and the browser or device description sent with its latest sign-in or renewal, with when that was;</li>
+      <li>one entry per week: how many words you dictated that week, and when it last changed.</li>
+    </ul>
+    <p>Supabase stores these in its Mumbai region for as long as you have an account; there is one weekly entry for every week you dictated. If a sign-in is started but not finished, Supabase keeps a temporary sign-in record, which can include a short-lived token from Google; a clean-up that runs every hour removes these once they are a day old. If you approved the sign-in at Google but the app did not finish signing in, Supabase has already created your account, with the details above; it is kept like any other account until it is deleted, and the hourly clean-up removes only the temporary sign-in record.</p>
+    <p>Your audio (with the words in your Dictionary, sent as spelling hints), and the text sent to AI Polish, transforms, the voice agent, note actions, Auto-title and the prompt tester in Settings (including any text you have selected for them), pass through the Butterfly Labs relay, which runs on Cloudflare, to Sarvam AI. <b>Butterfly Labs does not store your audio or your text.</b> Sarvam AI processes them under its own terms.</p>
+    <p>To enforce the allowance, the relay also keeps your Supabase user id and your full usage (words, seconds of audio and chat requests: AI Polish, transforms, the voice agent, note actions, Auto-title and the prompt tester) for the current week and, until its word count has been copied to Supabase, for the previous week. It keeps them in Cloudflare's storage, in a Cloudflare data centre near where your connection first reaches Cloudflare, which may be outside India. The relay erases this by itself within about a week after the app last contacts the relay for your account.</p>
+
+    <h3>Bring your own key</h3>
+    <p>The app sends your audio, your text and any recording you import from your computer straight to Sarvam AI, under your own Sarvam account and key. It does not pass through Butterfly Labs, and we receive nothing.</p>
+
+    <h3>On-device</h3>
+    <p>Speech is recognised on your computer and AI Polish runs on a small model on your computer, unless you switch your own AI endpoint on for speech-to-text (see In every mode). If you have saved a Sarvam key, importing a recording sends that recording to Sarvam AI, and the translate shortcut, transforms, the voice agent, note actions, Auto-title and the prompt tester in Settings send their text there; with your own AI endpoint switched on for AI Polish, transforms, the voice agent, note actions, Auto-title and the prompt tester send their text to it instead.</p>
+
+    <h3>In every mode</h3>
+    <ul>
+      <li>If you set up your own AI endpoint, the app sends it what you switch it on for: your audio, for transcription in any mode, and your text, for AI Polish (in the cloud modes, and in every mode while it also transcribes) and for transforms, the voice agent, note actions, Auto-title and the prompt tester in Settings. While it transcribes and AI Polish is not switched on for it, the transcript goes to Sarvam AI for AI Polish instead: through the relay in Cloud mode, or under your saved Sarvam key in the other modes.</li>
+      <li>With a Sarvam key saved, importing a recording sends it to Sarvam AI, and the translate shortcut sends its text there, whichever mode is selected. The recording is uploaded, through a link Sarvam AI issues for it, to storage Sarvam provides (currently on Microsoft Azure), and Sarvam processes it from there.</li>
+      <li>The words in your Dictionary go as spelling hints with the audio you dictate to whichever service transcribes it (Sarvam AI, through the relay in Cloud mode, or your own AI endpoint), but not with a recording you import, and with your text to whichever service runs AI Polish, the voice agent or the prompt tester.</li>
+      <li>Wherever AI Polish runs, it receives your dictation after your corrections and snippets are applied, so the text it is sent includes the text of any snippet the dictation triggered.</li>
+      <li>The app checks GitHub for updates half a minute after launch and every eight hours (you can turn this off), and downloads on-device models when you ask for them: speech models from GitHub when you choose one, and the AI Polish model from Hugging Face when you turn AI Polish on with the On-device engine or press Download polish model; they see your network address.</li>
+      <li>In Speak 0.2.0 and later, switching away from Cloud keeps you signed in on this computer without contacting Supabase; to sign out, select Cloud and choose Sign out while you are online. A sign-out that cannot reach Supabase signs you out on this computer only, and Supabase keeps its record of that sign-in until you delete your account.</li>
+      <li>Speak types by briefly placing the text on the clipboard and then puts back the text that was there; anything else on the clipboard, such as an image, is replaced by the dictation. Putting it back can be turned off only in the settings file (by editing it or importing one), and then the dictation stays on the clipboard. In Speak 0.2.0 and later, what Speak places there for typing is marked so that Windows clipboard history and sync skip it, though clipboard managers that ignore that mark may still record it; Copy last transcript, the raw transcript Undo AI Edit copies when it cannot undo in place, and the app's Copy buttons are ordinary copies. To read text you selected, transforms press Ctrl+C in the app you are using, and so does the voice agent when Windows UI Automation cannot read the selection; Undo AI Edit selects the text it pasted and presses Ctrl+C to check it before replacing it. When a window Butterfly Speak recognises as a terminal is in front, none of them presses Ctrl+C and the clipboard is not touched. The copy is made by the app you are using, so if Windows clipboard history or cloud clipboard sync is on, Windows may record it; Butterfly Speak cannot prevent that. Right afterwards Butterfly Speak puts back the text the clipboard held, marked to stay out of history and sync, or empties the clipboard if it held no text; anything other than text (an image, files) is not put back. The voice agent leaves alone anything another program writes to the clipboard during its read. A transform then places its rewrite on the clipboard, marked, to paste it, and afterwards puts back the text the clipboard held just before the paste, unless you turned that off, there was no text, or another program has written to the clipboard since; if it cannot get back to the window it was pressed in, the rewrite stays on the clipboard instead. When Undo's check passes, it pastes the raw transcript the same way a dictation is typed, and your text comes back under the same rule.</li>
+      <li>The app has no analytics and no telemetry.</li>
+      <li>Nothing is sold, and nothing is shared for advertising.</li>
+    </ul>
+
+    <h3>On your computer</h3>
+    <p>In Speak 0.2.0 and later, the app keeps these on your computer:</p>
+    <ul>
+      <li>your settings, including your Dictionary, your snippets and the corrections Speak has learned (importing a settings file keeps this computer's notes folder and its switch, and does not change where Cloud mode connects);</li>
+      <li>small files beside your settings that hold your theme, when Speak last checked for updates, that it has shown its background notice, and when it last restarted itself after its web view's browser process failed (so it does not restart over and over);</li>
+      <li>your dictation history, for as long as <b>Settings → System</b> says; with history turned off, new dictations are not added to it, and the History page deletes one dictation or all of them;</li>
+      <li>the words you corrected while Speak was learning from your corrections, each until 30 days after you last corrected it, whatever the history or learning settings, and even after Clear all history;</li>
+      <li>your notes, including the transcript of each recording you import (the history settings and Clear all history do not reach notes), and a Markdown copy of each in the folder you chose, if you turned that on (deleting a note removes its copy only while that option is on, and copies in a folder you chose earlier stay);</li>
+      <li>any note you export, as a .md or .txt file, and any settings file you export, where you save it;</li>
+      <li>the counts behind Insights (such as words and dictations per day, and words per app), which hold no dictation text and stay whether history is on or off;</li>
+      <li>the speech and AI Polish models you downloaded;</li>
+      <li>logs of what the app did (such as your microphone's name), which hold no dictation text; Speak deletes logs older than a week when it starts (logs written by Speak 0.1.0 can hold dictation text that a server repeated in an error message or a misshapen reply, or that a misshapen realtime message carried; they are deleted with the rest once they are a week old);</li>
+      <li>the keys you saved (a Sarvam key, your own AI endpoint's key) and your Cloud sign-in, in Windows Credential Manager; <b>Remove</b> next to a saved key in Settings deletes it from there.</li>
+    </ul>
+    <p>While a recording is being imported, a converted copy of it sits in Windows' temporary folder; Speak deletes it when the import ends, or, if Speak was closed during the import, at a start at least a day later.</p>
+    <p>Speak applies the history and correction time limits when it starts and every hour while it runs.</p>
+    <p>The app's web view (Microsoft Edge WebView2) also keeps files of its own on your computer, which the history settings and Clear all history do not reach. Speak 0.1.0 kept the text of your latest 200 dictations in the web view's storage; 0.2.0 takes it out of there when it first starts, but older copies of it can stay in those files. If you used the Scratchpad page, which early builds had, Speak keeps a copy of its notes there after moving them to Notes, and deleting a note does not remove that copy. If the web view crashes, WebView2 can keep a crash report that holds text from Speak's pages.</p>
+    <p>In Speak 0.2.0 and later, ticking <b>Delete the application data</b> when you uninstall removes all of this except the notes folder you chose, the files you exported and anything reached through a link, such as a models folder you moved to another drive with a junction. A folder holding something the uninstaller cannot check safely is kept, a file it cannot remove (one still in use, say) stays, and if it cannot tell an uninstall from a reinstall it keeps what a reinstall keeps; the uninstaller's details list says which. When the installer uninstalls the old version before reinstalling, the tick removes only the web view's files (with the counts behind Insights) and keeps the rest. Without the tick, everything stays. In Speak 0.1.0 the tick removes only the web view's files; your settings, history, notes, logs, models and saved keys (including the Cloud sign-in) stay, so install 0.2.0 over it before uninstalling, or remove the ButterflySpeak folders in %APPDATA% and %LOCALAPPDATA% and the ButterflySpeak entries in Credential Manager yourself. Windows' temporary files can also hold the installers Speak downloaded to update itself; they hold none of your data, and uninstalling does not remove them. Uninstalling does not sign you out of Cloud mode on Supabase's side, so sign out while you are online, or delete your account, first.</p>
+    <p>Windows keeps Speak's <b>Learned</b> notifications, which name the words you corrected, in its notification centre until you clear them there or Windows removes them; undoing a learned correction or uninstalling Speak does not remove them.</p>
+  </section>
+
+  <section aria-labelledby="google">
+    <h2 id="google">Google user data</h2>
+    <p>Speak uses the data it receives from your Google account to sign you in, to show which account is signed in and, as a one-way keyed hash of your e-mail address, to keep the weekly allowance across an account deletion. Its use of that data follows the <a href="https://developers.google.com/terms/api-services-user-data-policy" rel="noopener">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
+  </section>
+
+  <section aria-labelledby="delete">
+    <h2 id="delete">Deleting your account</h2>
+    <p>In Speak 0.2.0 and later, <b>Settings → Speech engine → Cloud → Delete my Cloud account</b> deletes your account from Supabase, with your Google profile details, your sessions and your weekly entries, and erases the relay's copy of your usage on Cloudflare. For two hours afterwards the relay keeps only a note that the account was deleted, so that it refuses sign-in tokens issued before the deletion. Until the week ends (Monday 00:00 UTC), the relay also keeps a one-way keyed hash of your e-mail address with that week's usage, so that deleting cannot reset the weekly allowance.</p>
+    <p>Google keeps its own record that you signed in to Butterfly Labs with Google; you can remove it at <a href="https://myaccount.google.com/connections" rel="noopener">myaccount.google.com/connections</a>.</p>
+    <p>If you can't sign in any more, open an issue at <a href="https://github.com/Deveshu04/Deveshu04.github.io/issues" rel="noopener">github.com/Deveshu04/Deveshu04.github.io/issues</a>. Don't put your e-mail address in the issue; we'll reply there with how to confirm it privately, and your account is deleted from Supabase within 30 days of that confirmation. The relay's copy erases itself within about a week after the app last contacts the relay for your account.</p>
+    <p>Supabase may keep daily backups of its database, which include your account, for up to 7 days, and Cloudflare may keep a recovery history of the relay's storage for up to 30 days. Supabase and Cloudflare keep short-lived operational logs; Supabase keeps its authentication logs for about a day. Sarvam AI keeps what its own terms allow.</p>
+  </section>
+
+  <section aria-labelledby="site">
+    <h2 id="site">This website</h2>
+    <p>This policy is published on GitHub Pages and on the Butterfly Labs site, which is hosted on Cloudflare. Both load their fonts from Google Fonts, so Google, and GitHub or Cloudflare, see the network address your browser connects from, under their own privacy policies. The site sets no cookies and runs no analytics.</p>
+  </section>
+
+  <section aria-labelledby="changes">
+    <h2 id="changes">Changes</h2>
+    <p>When this policy changes, the date at the top changes with it. Every earlier version stays in <a href="https://github.com/Deveshu04/Deveshu04.github.io/commits/main/privacy.html" rel="noopener">this site's history on GitHub</a>.</p>
+  </section>
+</main>
+
+<footer class="foot">
+  <span>© 2026 Butterfly Labs · Made in India</span>
+  <nav class="links" aria-label="Elsewhere">
+    <a href="https://deveshu.butterflylabs.workers.dev/">Home</a>
+    <a href="https://github.com/Deveshu04" rel="noopener">GitHub</a>
+  </nav>
+</footer>
+</body>
+</html>

@@ -1,0 +1,40 @@
+# Deveshu Pathak
+
+> Data scientist and AI developer, studying Data Science and Applications at IIT Madras.
+
+- Site: https://deveshu04.github.io/
+- GitHub: https://github.com/Deveshu04
+- LinkedIn: https://www.linkedin.com/in/deveshupathak/
+- Butterfly Labs: https://deveshu.butterflylabs.workers.dev/
+
+## Voice and language
+
+- [Hinglish Turn Detector](https://github.com/Deveshu04/turn-detector): A 7.9M-parameter audio model that tells whether a speaker has finished or is only pausing, built for code-switched Hindi and English. 95.1% on held-out Hinglish, up from 63.1%, with no regression on English or Hindi.
+- [Butterfly Speak](https://github.com/Deveshu04/Butterfly-Speak): Voice dictation for Windows. Hold Ctrl+Win, speak, release, and the text is typed where your cursor is. Cloud, your own Sarvam key, or on-device. English and 22 Indian languages.
+- [Asli hai?](https://github.com/Deveshu04/Asli-Hai-): One tap before a parent pays. A voice agent calls the real family member, checks the family word, and speaks the verdict into the live call. 12 Indian languages plus Hinglish.
+- [Paytm Munshi](https://github.com/Deveshu04/Paytm-Munshi-Excalibur): An AI accountant on the Paytm Soundbox. It coaches small merchants by voice and runs a self-repaying ₹5,000 credit line until they qualify for a regular loan. Built by Team Excalibur for the Paytm Build for India AI Hackathon, Gurugram.
+- [Closr](https://github.com/Deveshu04/Closr): An AI teammate for Paytm customer care that resolves issues on live Hinglish calls and accessible chat, inside policy written as code. Built by Team KALESH for the Paytm Build for India AI Hackathon, Delhi.
+
+## Risk and prediction
+
+- [Credit Risk with Explainable AI](https://github.com/Deveshu04/Credit-Risk-Modeling-with-Explainable-AI): Probability of default for 307,511 Home Credit applicants: LightGBM and XGBoost blended in log-odds, exact SHAP explanations, and a Basel III master scale. Holdout AUC 0.799 on 61,503 applicants.
+- [Illicit Bitcoin Detection](https://github.com/Deveshu04/Illicit-Bitcoin-Transaction-Detection-via-Graph-Neural-Networks): GraphSAGE stacked into LightGBM on the Elliptic Bitcoin graph, scored once on later transactions. AUC 0.950 and illicit-class F1 0.819, against 0.928 and 0.690 for a tuned random forest.
+- [Financial Sentiment with FinBERT](https://github.com/Deveshu04/Financial-Sentiment-Classification-via-Fine-tuned-FinBERT): FinBERT fine-tuned on the Financial PhraseBank, then applied to 32,692 Reuters headlines and served as an 8-bit ONNX model. 83.5% accuracy, against 76.9% for a tuned TF-IDF baseline.
+- [Electric Vehicle Purchases](https://github.com/Deveshu04/Predicting-Electric-Vehicle-Purchases): A stack of LightGBM, XGBoost and logistic regression on 668,000 rows for Kaggle Playground S6E9. 320th of 3,575 teams, top 9%.
+- [Credit Card Fraud](https://github.com/Deveshu04/PCCF-S6E11-Credit-Card-Fraud): Rank-blended gradient boosting for Kaggle Playground S6E11, combined with a pool of public predictions. AUC 0.958 on the public leaderboard, 0.946 on the private one.
+
+## Science and medicine
+
+- [Chandrayaan-3 Seismic Events](https://github.com/Deveshu04/ILSA-Chandrayaan-3-Seismic-Events): An independent look at 114 signals from India’s seismometer on the Moon that ISRO could not link to a known activity, using public data only. 61 of 114 remain unexplained, and none can be called a natural moonquake on this evidence.
+- [Molecule ID from Mass Spectra](https://github.com/Deveshu04/Enveda-CASMI-2026---Molecule-ID-From-Mass-Spectra): Eleven weeks of work on naming a small molecule from its tandem mass spectra, for the CASMI 2026 challenge. Negative results included. 285th of 7,275 teams.
+- [Knee MRI Findings](https://github.com/Deveshu04/RSNA-Knee-Abnormality-Detection): Twelve knee findings predicted from MRI alone, with training labels read out of radiology reports by Qwen3-8B. Mean AUC 0.940 on the private leaderboard.
+- [Child Genetic Disorder Predictor](https://github.com/Deveshu04/Genetic-Disorder-Prediction-App): A scikit-learn model behind Flask and a Next.js interface, with a prediction form and insight charts. My earliest public project.
+
+## Tools and apps
+
+- [Butterfly Code](https://github.com/Deveshu04/Butterfly-Code-CLI): A terminal coding agent with a token-efficient harness, made to get good results from affordable and local models. npm install -g butterfly-code.
+- [Butterfly Record](https://github.com/Deveshu04/Butterfly-Record): A free screen recorder for Windows and Chrome. Recordings are plain files on your own disk, and transcription can run on your PC. No account, no upload, no watermark.
+- [Roleflow](https://github.com/Deveshu04/roleflow): A job application agent that finds live roles, tailors your résumé to each one and fills in the real form. Nothing is submitted until you approve it.
+- [Twiggy Genie](https://github.com/Deveshu04/twiggy-genie): Order food by chatting. A delivery app for six Indian cities whose tools are also open to any MCP client. Diet, allergy and budget limits are enforced in code.
+- [Project Samarth](https://github.com/Deveshu04/Project-Samarth): Ask a plain-English question about Indian farming or rainfall and get an answer, a chart and the government data behind it. Gemini plans the query, and code does the arithmetic.
+- [IIT Madras BS Placement Portal](https://github.com/Deveshu04/IITM-BS-Placement-Portal-Prototype): A proposed placement system for students, recruiters, the placement cell and admins. A prototype, not an official service. Every eligibility decision records the policy version it used.

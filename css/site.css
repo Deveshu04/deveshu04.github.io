@@ -1,0 +1,170 @@
+:root{--paper:#e6e0cf;--ink:#201c15;--line:#16130e;--band:#d7d2c2;--band2:#dcd7c7;--navy:#1f2445;--brass:#c9a25a;--soft:#4f4838;
+  --display:"Goudy Bookletter 1911","Sorts Mill Goudy",Georgia,serif;--text:"Sorts Mill Goudy",Georgia,serif;--inset:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--paper);scroll-behavior:smooth;scroll-padding-top:44px;-webkit-text-size-adjust:100%}
+body{color:var(--ink);font:400 20px/1.5 var(--text);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+html.fine,html.fine *{cursor:none}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--navy);outline-offset:4px;border-radius:4px}
+.deep :focus-visible{outline-color:var(--brass)}
+.skip{position:fixed;left:40px;top:-80px;z-index:60;background:var(--line);color:var(--paper);padding:10px 18px}
+.skip:focus{top:30px}
+
+/* the black rim stays put; the page sails past inside it */
+.rim{position:fixed;inset:var(--inset);border:6px solid var(--line);border-radius:34px;box-shadow:0 0 0 60px var(--paper);pointer-events:none;z-index:40}
+.stage{height:260vh;position:relative}
+.frame{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--paper);isolation:isolate}
+#shade{position:absolute;left:-12%;top:-12%;width:124%;height:124%;mix-blend-mode:multiply;opacity:.4;pointer-events:none;z-index:25;will-change:transform}
+#scene{position:absolute;left:0;top:0;transform-origin:0 0}
+#scene>*{position:absolute}
+svg.w{left:0;top:0;overflow:visible;pointer-events:none}
+.spr{background-repeat:no-repeat;will-change:transform;pointer-events:none}
+#ship{background-size:100% 100%;transform-origin:50% 100%}
+#capt{transform-origin:45% 100%}
+#palm{transform-origin:22% 100%;clip-path:polygon(0 0,100% 0,100% 61%,46% 61%,46% 100%,0 100%)}
+
+.t1{left:150px;top:232px;width:640px;white-space:nowrap}
+.eb{font:400 27px/1 var(--text);letter-spacing:.2em;text-transform:uppercase}
+h1,h2{font-family:var(--display);font-weight:400;text-transform:uppercase;letter-spacing:-.045em}
+h1{font-size:128px;line-height:.86;margin:24px 0 0 -6px}
+.lead{font-size:29px;line-height:1.28;margin-top:28px}
+.pill{display:inline-block;position:relative;font:600 19px/1 "Josefin Sans",sans-serif;text-transform:uppercase;letter-spacing:.01em;text-decoration:none;color:var(--ink);
+  border:3px solid var(--line);border-radius:999px;background:#ece7d8;box-shadow:0 7px 0 -1px var(--paper),0 7px 0 2px var(--line);transition:transform .25s,box-shadow .25s}
+.pill:hover{transform:translateY(3px);box-shadow:0 4px 0 -1px var(--paper),0 4px 0 2px var(--line)}
+.t1 .pill{margin-top:32px;padding:21px 52px 17px}
+.t2{left:1075px;top:352px;width:470px}
+.t2 h2{font-size:72px;line-height:.98;white-space:nowrap}
+.t2 p{margin-top:22px;font:700 14.5px/1.72 "Open Sans",sans-serif;letter-spacing:.13em;text-transform:uppercase}
+.btnw{display:inline-block;position:relative;margin:30px 0 0 6px}
+.t2 .pill{font-size:16px;padding:15px 34px 12px}
+.tick{position:absolute;top:-15px;width:22px;height:4px;border-radius:2px;background:var(--line)}
+.tick.a{left:-30px;transform:rotate(24deg)}.tick.b{left:-16px;top:-23px;width:13px;transform:rotate(58deg)}.tick.c{right:-30px;transform:rotate(-30deg)}
+
+.lens{border-radius:50%;background:linear-gradient(140deg,#e7c987,#b98d45 55%,#8a642c);border:4px solid var(--line);padding:19px;transform-origin:0 50%}
+.glass{position:relative;width:100%;height:100%;border-radius:50%;overflow:hidden;border:4px solid var(--line);background:#efe9d6}
+.glass svg{position:absolute;inset:0;width:100%;height:100%}
+.glass img{position:absolute;left:3%;top:1%;width:94%;height:auto}
+.glass::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:inset 10px 12px 0 rgba(255,250,230,.42),inset -10px -14px 24px rgba(32,28,21,.28)}
+
+/* scene two stays out of sight until the script brings it on */
+.js .t2{visibility:hidden}.js .lens,.js #ray{opacity:0}
+
+/* header */
+.top{position:fixed;left:calc(var(--inset) + 6px);right:calc(var(--inset) + 6px);top:calc(var(--inset) + 6px);z-index:35;padding:36px 5.2% 0 5.4%;display:flex;justify-content:space-between;align-items:center;transition:padding .3s;border-radius:28px 28px 0 0}
+.top::before{content:"";position:absolute;inset:0;background:var(--paper);border-bottom:3px solid var(--line);border-radius:inherit;opacity:0;transition:opacity .2s;z-index:-1}
+.top.solid{padding-top:15px;padding-bottom:12px}.top.solid::before{opacity:1}
+.logo{display:flex;align-items:center;gap:9px;font:400 30px/1 var(--display);letter-spacing:-.03em;text-decoration:none;transition:opacity .25s,visibility .25s}
+.away .logo{opacity:0;visibility:hidden}
+.logo svg{width:26px;height:30px}
+nav{display:flex;gap:clamp(24px,5vw,80px)}
+nav a{position:relative;font:700 12.5px/1 "Open Sans",sans-serif;letter-spacing:.17em;text-transform:uppercase;padding:8px 0;text-decoration:none}
+nav a svg{position:absolute;left:100%;top:-2px;margin-left:4px;width:17px;height:21px;opacity:0;transform:translateY(-10px) rotate(-30deg);transform-origin:50% 0;transition:opacity .2s,transform .55s cubic-bezier(.3,1.9,.5,1)}
+nav a:hover svg,nav a:focus-visible svg{opacity:1;transform:none}
+
+/* below deck */
+.page{max-width:1240px;margin:0 auto;padding:120px 48px 130px}
+.intro{display:grid;grid-template-columns:auto minmax(0,30em);justify-content:space-between;align-items:end;gap:24px 60px;margin-bottom:30px}
+.page h2{font-size:clamp(50px,7.4vw,104px);line-height:.92}
+.intro p{font-size:21px;padding-bottom:.4em}
+.isle{display:grid;grid-template-columns:300px minmax(0,1fr);gap:0 80px;padding:64px 0 10px}
+.isle header{align-self:start;position:sticky;top:120px}
+.isle h3{font:400 38px/1 var(--display);letter-spacing:-.03em}
+.isle header p{margin-top:10px;color:var(--soft);max-width:15em}
+.art{height:150px;margin-bottom:20px;background-repeat:no-repeat}
+.art.ship{width:150px;background:url(../assets/ship.webp) 0 0/100% 100%}
+.art.chest{width:171px;background-image:url(../assets/capt.webp);background-size:459.2% 346.9%;background-position:92.07% 85.74%}
+.art.palm{width:106px;background-image:url(../assets/plants.webp);background-size:225.1% 105.9%;background-position:1.67% 42.1%}
+.art.bush{width:260px;background-image:url(../assets/plants.webp);background-size:238.1% 274.2%;background-position:43.35% 94.9%}
+.log article{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:6px 44px;padding:26px 0 24px;border-top:3px solid var(--line)}
+.log article:last-child{border-bottom:3px solid var(--line)}
+h4{grid-column:1/-1;font:400 31px/1.08 var(--display);letter-spacing:-.025em}
+h4 a{text-decoration:none}h4 a:hover,.ports h3 a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+.log p{font-size:19px;line-height:1.45}
+.log .res{font-style:italic;color:var(--navy)}
+.log .lk{grid-column:1/-1;display:flex;gap:26px;margin-top:4px}
+.lk a{font:600 16px/1 "Josefin Sans",sans-serif;padding:8px 0;text-underline-offset:5px;text-decoration-thickness:2px}
+.lk a:hover,.labs a:hover,.certs a:hover{color:var(--navy);text-decoration-thickness:4px}
+.labs{margin-top:56px;font-size:21px}
+
+.edge{position:absolute;left:0;bottom:calc(100% - 2px);width:100%;height:44px;overflow:hidden}
+.edge path{fill:var(--band2);stroke:var(--line);stroke-width:3.2;vector-effect:non-scaling-stroke}
+.band,.deep{position:relative;background:var(--band2)}
+.band{margin-top:44px;margin-bottom:44px}
+.edge.b{bottom:auto;top:calc(100% - 42px)}.edge.b path{fill:var(--paper)}
+.ports{list-style:none;margin-top:54px;position:relative}
+.ports::before{content:"";position:absolute;left:223px;top:14px;bottom:60px;border-left:4px dotted var(--line)}
+.ports li{display:grid;grid-template-columns:180px minmax(0,40em);gap:0 90px;padding-bottom:44px;position:relative}
+.ports li::before{content:"";position:absolute;left:214px;top:7px;width:22px;height:22px;border-radius:50%;background:var(--paper);border:5px solid var(--line)}
+.ports li:first-child::before{background:var(--brass)}
+.when{text-align:right;font-size:19px;padding-top:4px}
+.ports h3{font:400 31px/1.08 var(--display);letter-spacing:-.025em}
+.ports h3 a{text-decoration-thickness:1px;text-underline-offset:5px}
+.org{font-style:italic;color:var(--navy);margin:3px 0 5px}
+.page h2.sub{font-size:54px;margin-top:50px}
+.certs{list-style:none;columns:2;column-gap:80px;margin-top:22px}
+.certs li{break-inside:avoid;padding:12px 0}
+.certs a{text-underline-offset:4px}.certs span{display:block;font-size:17px;color:var(--soft)}
+.skills{display:grid;grid-template-columns:1fr 1fr;gap:38px 80px;margin-top:50px}
+.skills dt{font:400 31px/1.1 var(--display);letter-spacing:-.025em}
+.skills dd{margin-top:5px;color:var(--soft)}
+
+.deep{background:var(--navy);color:#ece7d8;margin-top:210px;padding-bottom:var(--inset)}
+.deep .edge path{fill:var(--navy)}
+.deep .page{padding-top:70px;padding-bottom:60px}
+.deep .page>p{font-size:22px;margin-top:20px}
+.deep .page h2{margin-top:0}
+.deep .mail a{font:400 clamp(27px,4.6vw,60px)/1.1 var(--display);letter-spacing:-.035em;text-decoration-thickness:2px;text-underline-offset:9px;overflow-wrap:anywhere}
+.outs{display:flex;flex-wrap:wrap;gap:24px 22px;padding-top:22px}
+.outs .pill{font-size:17px;padding:17px 34px 13px;box-shadow:0 7px 0 -1px var(--navy),0 7px 0 2px #0d0f20}
+.outs .pill:hover{box-shadow:0 4px 0 -1px var(--navy),0 4px 0 2px #0d0f20}
+footer{margin-top:80px;font-size:17px;color:#bdb9ad}
+.buoy{position:absolute;right:11%;bottom:calc(100% + 6px);width:250px;height:250px;background:url(../assets/ship.webp) 0 0/100% 100%;transform-origin:50% 100%;animation:bob 7s ease-in-out infinite alternate}
+@keyframes bob{from{transform:translateY(5px) rotate(-3deg)}to{transform:translateY(12px) rotate(3deg)}}
+
+#cur,#ping{position:fixed;left:0;top:0;z-index:50;pointer-events:none;border-radius:50%;display:none;width:40px;height:40px;margin:-20px;border:5px solid var(--line)}
+#ping{border-width:1.5px;opacity:0}
+html.fine #cur,html.fine #ping{display:block}
+#cur::after{content:"";position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:currentColor}
+#cur.light,#ping.light{border-color:#ece7d8;color:#ece7d8}
+
+.portrait .t1{left:60px;top:165px;width:680px}
+.portrait #shade{opacity:.26}
+.portrait h1{font-size:152px}
+.portrait .t1 .eb{font-size:36px}
+.portrait .lead{font-size:42px}
+.portrait .t1 .pill{font-size:32px;padding:31px 64px 25px}
+.portrait .t2{left:64px;top:985px;width:680px}
+.portrait .t2 h2{font-size:104px}
+.portrait .t2 p{font-size:25px;letter-spacing:.09em;line-height:1.6}
+.portrait .t2 .pill{font-size:29px;padding:27px 52px 21px}
+
+@media (max-width:980px){
+  .isle{grid-template-columns:1fr;padding-top:48px}
+  .isle header{position:static;display:grid;grid-template-columns:auto 1fr;gap:0 24px;align-items:end;margin-bottom:26px}
+  .art{grid-row:1/3;height:110px;margin:0}.art.ship{width:110px}.art.chest{width:125px}.art.palm{width:78px}.art.bush{width:150px;height:87px}
+  .isle header h3{align-self:end}.isle header p{align-self:start;margin-top:6px}
+  .intro{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  :root{--inset:8px}
+  html{scroll-padding-top:40px}
+  body{font-size:18px}
+  .rim{border-width:5px;border-radius:24px}
+  .top{padding:16px 18px 0;border-radius:18px 18px 0 0}.top.solid{padding-top:10px;padding-bottom:8px}
+  .logo{font-size:22px;gap:6px}.logo svg{width:18px;height:21px}
+  nav{gap:14px}nav a{font-size:10.5px;letter-spacing:.05em;padding:12px 0}nav a svg{display:none}
+  nav a:nth-child(3){display:none}
+  .page{padding:84px 30px 90px}
+  .log article{grid-template-columns:1fr;padding:22px 0 18px}
+  h4,.ports h3,.skills dt{font-size:27px}
+  .isle h3{font-size:32px}
+  .log p{font-size:18px}
+  .ports{margin-top:36px}.ports::before{left:9px}
+  .ports li{grid-template-columns:1fr;padding:0 0 34px 42px}.ports li::before{left:0;top:4px}
+  .when{text-align:left;font-size:17px}
+  .certs{columns:1}.skills{grid-template-columns:1fr;gap:26px}
+  .page h2.sub{font-size:44px}
+  .edge{height:28px}.edge.b{top:calc(100% - 26px)}
+  .deep{margin-top:170px}.buoy{width:170px;height:170px;right:9%}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.buoy{animation:none}.pill,nav a svg{transition:none}}
